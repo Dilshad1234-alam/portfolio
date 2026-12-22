@@ -2,14 +2,17 @@
 
 @theme inline {
   --color-obsidian: #0A0505;
-  --color-obsidian-soft: #130909;
-  --color-obsidian-card: #170B0B;
+  --color-espresso: #120708;
+  --color-cream: #F6F1EA;
+  --color-sand: #EFE7DC;
+  --color-ink: #1F1C18;
   --color-ivory: #E6D8C5;
   --color-muted: #A89F94;
   --color-crimson: #8D0004;
-  --color-crimson-bright: #B00006;
+  --color-crimson-bright: #C1121F;
 
   --font-serif: var(--font-bodoni-moda), Georgia, "Times New Roman", serif;
+  --font-condensed: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
   --font-script: var(--font-great-vibes), cursive;
@@ -19,12 +22,12 @@
   html {
     scroll-behavior: smooth;
     background-color: #0A0505;
-    color: #E6D8C5;
+    color: #1F1C18;
   }
 
   body {
-    background-color: #0A0505;
-    color: #E6D8C5;
+    background-color: #F6F1EA;
+    color: #1F1C18;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -33,12 +36,16 @@
 
   ::selection {
     background-color: #8D0004;
-    color: #E6D8C5;
+    color: #F6F1EA;
   }
 }
 
 .font-editorial {
   font-family: var(--font-serif);
+}
+
+.font-reel {
+  font-family: var(--font-condensed);
 }
 
 .font-mono-tech {
@@ -64,7 +71,7 @@
     circle at 85% 20%,
     rgba(141, 0, 4, 0.2) 0%,
     rgba(141, 0, 4, 0.05) 45%,
-    rgba(10, 5, 5, 0) 75%
+    rgba(5, 5, 5, 0) 75%
   );
 }
 
@@ -73,16 +80,79 @@
     circle at 12% 75%,
     rgba(141, 0, 4, 0.22) 0%,
     rgba(141, 0, 4, 0.06) 45%,
-    rgba(10, 5, 5, 0) 72%
+    rgba(5, 5, 5, 0) 72%
   );
 }
 
-/* Subtle luxury blueprint grid for architecture specs */
+/* Decorative glossy 3D obsidian + crimson orbs (pure CSS, zero external assets) */
+.orb-crimson-gloss {
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 196, 184, 0.72) 0%,
+    rgba(193, 18, 31, 0.86) 28%,
+    rgba(141, 0, 4, 0.92) 56%,
+    rgba(18, 4, 5, 0.98) 92%
+  );
+  box-shadow:
+    inset -12px -16px 28px rgba(0, 0, 0, 0.7),
+    inset 8px 10px 20px rgba(255, 224, 214, 0.35),
+    0 24px 60px rgba(141, 0, 4, 0.38);
+}
+
+.orb-obsidian-gloss {
+  background: radial-gradient(
+    circle at 32% 26%,
+    rgba(230, 216, 197, 0.35) 0%,
+    rgba(54, 42, 42, 0.7) 34%,
+    rgba(16, 11, 11, 0.95) 72%,
+    rgba(5, 5, 5, 1) 100%
+  );
+  box-shadow:
+    inset -10px -14px 24px rgba(0, 0, 0, 0.85),
+    inset 6px 8px 16px rgba(230, 216, 197, 0.2),
+    0 20px 50px rgba(0, 0, 0, 0.75);
+}
+
+/* Subtle architectural grid */
 .bg-luxury-grid {
   background-image:
     linear-gradient(to right, rgba(230, 216, 197, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(230, 216, 197, 0.045) 1px, transparent 1px);
   background-size: 32px 32px;
+}
+
+/* Continuous smooth marquee animations (honors reduced motion) */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 34s linear infinite;
+}
+
+.animate-marquee-slower {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee-slow,
+.marquee-pause:hover .animate-marquee-slower {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow,
+  .animate-marquee-slower {
+    animation: none;
+  }
 }
 
 /* Subtle cinematic film-grain overlay (always pointer-events-none) */
