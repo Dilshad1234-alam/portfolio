@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #0A0505;
+  --color-obsidian-soft: #130909;
+  --color-obsidian-card: #170B0B;
+  --color-ivory: #E6D8C5;
+  --color-muted: #A89F94;
+  --color-crimson: #8D0004;
+  --color-crimson-bright: #B00006;
+
+  --font-serif: var(--font-bodoni-moda), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0A0505;
+    color: #E6D8C5;
+  }
+
+  body {
+    background-color: #0A0505;
+    color: #E6D8C5;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #8D0004;
+    color: #E6D8C5;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Cinematic ambient crimson glows */
+.glow-crimson-center {
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 46%,
+    rgba(141, 0, 4, 0.34) 0%,
+    rgba(141, 0, 4, 0.14) 44%,
+    rgba(10, 5, 5, 0) 76%
+  );
+}
+
+.glow-crimson-edge {
+  background: radial-gradient(
+    circle at 85% 20%,
+    rgba(141, 0, 4, 0.2) 0%,
+    rgba(141, 0, 4, 0.05) 45%,
+    rgba(10, 5, 5, 0) 75%
+  );
+}
+
+.glow-crimson-left {
+  background: radial-gradient(
+    circle at 12% 75%,
+    rgba(141, 0, 4, 0.22) 0%,
+    rgba(141, 0, 4, 0.06) 45%,
+    rgba(10, 5, 5, 0) 72%
+  );
+}
+
+/* Subtle luxury blueprint grid for architecture specs */
+.bg-luxury-grid {
+  background-image:
+    linear-gradient(to right, rgba(230, 216, 197, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(230, 216, 197, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle cinematic film-grain overlay (always pointer-events-none) */
+.film-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.45'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Print stylesheet so /about prints cleanly on white paper */
+@media print {
+  header,
+  footer,
+  .no-print,
+  .film-grain-overlay {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  * {
+    color: #111111 !important;
+    border-color: #d4d4d4 !important;
+    background: transparent !important;
+  }
+}
