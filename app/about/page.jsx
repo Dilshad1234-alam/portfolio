@@ -1,24 +1,16 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
+import { GraduationCap, Globe, MapPin } from "lucide-react";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Github,
-  Globe,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  MapPin,
-} from "lucide-react";
-import {
-  FEATURED_PROJECTS,
+  ALL_PROJECTS,
   JOURNEY_ITEMS,
   PROFILE,
   SKILLS_MATRIX,
 } from "@/data/projects";
+import AboutPortraitCard from "@/components/AboutPortraitCard";
 import ResumeActions from "@/components/ResumeActions";
-import { EditorialMaskText, FadeUp } from "@/components/MotionPrimitives";
+import ContactButton from "@/components/ContactButton";
+import FadeIn from "@/components/FadeIn";
 
 export const metadata = {
   title: "About & Timeline",
@@ -31,340 +23,228 @@ export const metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="bg-[#F6F1EA] text-[#1F1C18]">
-      {/* DARK ESPRESSO-OBSIDIAN BIOGRAPHY HERO (#120708) */}
-      <section className="relative overflow-hidden border-b border-[#E6D8C5]/12 bg-[#120708] pt-28 pb-16 text-[#E6D8C5] sm:pt-36 sm:pb-24">
-        <div
-          aria-hidden="true"
-          className="glow-crimson-edge pointer-events-none absolute inset-0 opacity-80"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <FadeUp immediate>
-            <p className="font-mono-tech text-[11px] tracking-[0.26em] text-[#8D0004] uppercase">
-              PROFILE · BIOGRAPHY &amp; TIMELINE
-            </p>
-          </FadeUp>
-
-          <div className="mt-4 grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <h1 className="font-reel text-6xl leading-[0.86] font-extrabold tracking-tight text-[#E6D8C5] uppercase sm:text-8xl lg:text-[96px]">
-                <EditorialMaskText immediate delay={0.05}>
-                  ENGINEERED IN PATNA,
-                </EditorialMaskText>
-                <EditorialMaskText immediate delay={0.12}>
-                  <span className="text-[#8D0004]">SHIPPED WORLDWIDE.</span>
-                </EditorialMaskText>
+    <div className="w-full bg-[#0C0C0C] text-[#D7E2EA]">
+      {/* Biography Hero */}
+      <section className="mx-auto max-w-[1440px] border-b border-[#D7E2EA]/15 px-5 pt-16 pb-16 sm:px-8 sm:pt-20 sm:pb-24 md:px-12">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <FadeIn immediate delay={0} y={24}>
+              <p className="text-xs font-medium tracking-[0.22em] text-[#D7E2EA]/55 uppercase">
+                Profile · Biography &amp; Timeline
+              </p>
+              <h1 className="hero-heading mt-2 text-[clamp(3rem,10vw,120px)] leading-[0.92] font-black tracking-tight uppercase">
+                About me
               </h1>
+            </FadeIn>
 
-              <FadeUp immediate delay={0.18}>
-                <div className="mt-7 space-y-4 text-base leading-relaxed text-[#A89F94] sm:text-lg">
-                  <p>
-                    I&apos;m{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      {PROFILE.fullName}
-                    </strong>{" "}
-                    — an Independent{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      {PROFILE.role}
-                    </strong>{" "}
-                    based in {PROFILE.location}. I build fast, scalable web
-                    platforms where editorial visual craft meets dependable
-                    backend architecture.
-                  </p>
-                  <p>
-                    I graduated with a{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      {PROFILE.education.degree}
-                    </strong>{" "}
-                    from{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      {PROFILE.education.institution}
-                    </strong>{" "}
-                    ({PROFILE.education.period}, CGPA{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      {PROFILE.education.cgpa}
-                    </strong>
-                    ). After serving as a{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      Full-Stack Developer Intern at Zystra Technologies
-                    </strong>{" "}
-                    (April 2026 – July 2026), I have been building and shipping
-                    production platforms for{" "}
-                    <strong className="font-semibold text-[#E6D8C5]">
-                      Zinmatt
-                    </strong>{" "}
-                    and independent clients — including{" "}
-                    <span className="font-mono-tech text-sm text-[#E6D8C5]">
-                      creatorskithub.com
-                    </span>
-                    ,{" "}
-                    <span className="font-mono-tech text-sm text-[#E6D8C5]">
-                      support.zinmatt.com
-                    </span>
-                    , and{" "}
-                    <span className="font-mono-tech text-sm text-[#E6D8C5]">
-                      zinmatt.org
-                    </span>
-                    .
-                  </p>
-                </div>
-              </FadeUp>
+            <FadeIn immediate delay={0.12} y={24}>
+              <div className="mt-7 space-y-4 text-base leading-relaxed font-light text-[#D7E2EA]/80 sm:text-lg">
+                <p>
+                  I&apos;m{" "}
+                  <strong className="font-semibold text-white">
+                    {PROFILE.fullName}
+                  </strong>{" "}
+                  — a{" "}
+                  <strong className="font-semibold text-white">
+                    {PROFILE.role}
+                  </strong>{" "}
+                  based in {PROFILE.location}. I build fast, scalable MERN &amp;
+                  Next.js platforms for Zinmatt and independent founders.
+                </p>
+                <p>
+                  I graduated with a{" "}
+                  <strong className="font-semibold text-white">
+                    {PROFILE.education.degree}
+                  </strong>{" "}
+                  from{" "}
+                  <strong className="font-semibold text-white">
+                    {PROFILE.education.institution}
+                  </strong>{" "}
+                  ({PROFILE.education.period}, CGPA{" "}
+                  <strong className="font-semibold text-white">
+                    {PROFILE.education.cgpa}
+                  </strong>
+                  ) and served as a{" "}
+                  <strong className="font-semibold text-white">
+                    Full-Stack Developer Intern at Zystra Technologies
+                  </strong>{" "}
+                  (April 2026 – July 2026). Today I own production builds end to
+                  end — from MongoDB Atlas schemas and Razorpay checkouts to
+                  custom domain DNS.
+                </p>
+              </div>
 
-              <FadeUp immediate delay={0.24} className="mt-8">
+              <div className="mt-8">
                 <ResumeActions />
-              </FadeUp>
+              </div>
 
-              <dl className="mt-10 grid grid-cols-1 divide-y divide-[#E6D8C5]/12 border-t border-b border-[#E6D8C5]/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <dl className="mt-10 grid grid-cols-1 divide-y divide-[#D7E2EA]/12 border-t border-b border-[#D7E2EA]/12 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
                 <div className="py-4 sm:pr-4">
-                  <dt className="font-mono-tech text-[10px] tracking-[0.2em] text-[#A89F94] uppercase">
-                    LOCATION
+                  <dt className="text-xs tracking-wider text-[#D7E2EA]/50 uppercase">
+                    Location
                   </dt>
-                  <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#E6D8C5]">
-                    <MapPin className="h-3.5 w-3.5 text-[#8D0004]" />
+                  <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#D7E2EA]">
+                    <MapPin className="h-3.5 w-3.5" />
                     Patna, Bihar
                   </dd>
                 </div>
                 <div className="py-4 sm:px-4">
-                  <dt className="font-mono-tech text-[10px] tracking-[0.2em] text-[#A89F94] uppercase">
-                    EDUCATION
+                  <dt className="text-xs tracking-wider text-[#D7E2EA]/50 uppercase">
+                    Education
                   </dt>
-                  <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#E6D8C5]">
-                    <GraduationCap className="h-3.5 w-3.5 text-[#8D0004]" />
+                  <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#D7E2EA]">
+                    <GraduationCap className="h-3.5 w-3.5" />
                     B.Tech CSE · 7.9/10
                   </dd>
                 </div>
                 <div className="py-4 sm:pl-4">
-                  <dt className="font-mono-tech text-[10px] tracking-[0.2em] text-[#A89F94] uppercase">
-                    AVAILABILITY
+                  <dt className="text-xs tracking-wider text-[#D7E2EA]/50 uppercase">
+                    Availability
                   </dt>
-                  <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#E6D8C5]">
-                    <Globe className="h-3.5 w-3.5 text-[#8D0004]" />
+                  <dd className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#D7E2EA]">
+                    <Globe className="h-3.5 w-3.5" />
                     Worldwide Remote
                   </dd>
                 </div>
               </dl>
-            </div>
-
-            <div className="no-print lg:col-span-5">
-              <div className="relative overflow-hidden rounded-3xl border border-[#E6D8C5]/14 bg-[#0A0505] p-6">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#8D0004]/32 blur-[80px]"
-                />
-                <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-[#E6D8C5]/10 bg-[#0A0505]">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-[18%] left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-[#8D0004]/38 blur-[70px]"
-                  />
-                  <div
-                    className="relative h-full w-full"
-                    style={{
-                      maskImage:
-                        "linear-gradient(to bottom, black 80%, transparent 100%)",
-                      WebkitMaskImage:
-                        "linear-gradient(to bottom, black 80%, transparent 100%)",
-                    }}
-                  >
-                    <Image
-                      src="/dil1.png"
-                      alt="Md Dilshad Alam"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 480px"
-                      className="object-cover object-top brightness-[0.94] contrast-[1.06] drop-shadow-[0_0_28px_rgba(141,0,4,0.35)]"
-                    />
-                  </div>
-                </div>
-                <div className="mt-5 flex items-end justify-between border-t border-[#E6D8C5]/12 pt-4">
-                  <div>
-                    <p className="font-mono-tech text-[10px] tracking-[0.22em] text-[#A89F94] uppercase">
-                      INDEPENDENT DEVELOPER
-                    </p>
-                    <p className="font-script mt-1 text-3xl text-[#8D0004]">
-                      Dilshad Alam
-                    </p>
-                  </div>
-                  <span className="font-mono-tech text-[10px] tracking-widest text-[#E6D8C5]/75 uppercase">
-                    PATNA · IN
-                  </span>
-                </div>
-              </div>
-            </div>
+            </FadeIn>
           </div>
+
+          <FadeIn immediate delay={0.18} y={24} className="no-print lg:col-span-5">
+            <AboutPortraitCard />
+          </FadeIn>
         </div>
       </section>
 
-      {/* SOFT SAND SKILLS MATRIX BAND (#EFE7DC) */}
-      <section className="border-b border-[#1F1C18]/15 bg-[#EFE7DC] py-20 text-[#1F1C18] sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <FadeUp>
-            <p className="font-mono-tech text-[11px] font-semibold tracking-[0.26em] text-[#8D0004] uppercase">
-              CAPABILITIES · SKILLS MATRIX
-            </p>
-            <h2 className="font-reel mt-2 text-5xl leading-[0.88] font-extrabold tracking-tight text-[#1F1C18] uppercase sm:text-7xl">
-              TECHNICAL CRAFT
-            </h2>
-          </FadeUp>
+      {/* Experience & Education */}
+      <section className="mx-auto max-w-[1440px] border-b border-[#D7E2EA]/15 px-5 py-16 sm:px-8 sm:py-24 md:px-12">
+        <FadeIn y={24}>
+          <p className="text-xs font-medium tracking-[0.22em] text-[#D7E2EA]/55 uppercase">
+            Chronology
+          </p>
+          <h2 className="hero-heading mt-2 text-5xl leading-none font-black uppercase sm:text-6xl">
+            Experience &amp; Education
+          </h2>
+        </FadeIn>
 
-          <div className="mt-10 divide-y divide-[#1F1C18]/15 border-t border-b border-[#1F1C18]/15">
-            {SKILLS_MATRIX.map((group) => (
-              <div
-                key={group.code}
-                className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12"
-              >
-                <div className="lg:col-span-4">
-                  <span className="font-mono-tech text-[10px] font-semibold tracking-[0.24em] text-[#8D0004] uppercase">
-                    {group.code}
-                  </span>
-                  <h3 className="font-reel mt-1 text-3xl font-extrabold text-[#1F1C18] uppercase sm:text-4xl">
-                    {group.category}
-                  </h3>
-                  <p className="mt-2 text-sm text-[#1F1C18]/72">
-                    {group.summary}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap content-start gap-2 lg:col-span-8">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="font-mono-tech rounded-full border border-[#1F1C18]/16 bg-[#F6F1EA] px-3.5 py-1.5 text-xs font-medium text-[#1F1C18]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WARM CREAM CHRONOLOGY & SHIPPED PLATFORMS (#F6F1EA) */}
-      <section className="bg-[#F6F1EA] py-20 text-[#1F1C18] sm:py-28">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <FadeUp>
-            <p className="font-mono-tech text-[11px] font-semibold tracking-[0.26em] text-[#8D0004] uppercase">
-              CHRONOLOGY
-            </p>
-            <h2 className="font-reel mt-2 text-5xl leading-[0.88] font-extrabold tracking-tight text-[#1F1C18] uppercase sm:text-7xl">
-              EXPERIENCE &amp; EDUCATION
-            </h2>
-          </FadeUp>
-
-          <div className="mt-10 space-y-4">
-            {JOURNEY_ITEMS.map((item) => (
-              <div
-                key={item.organization}
-                className="grid grid-cols-1 gap-5 rounded-3xl border border-[#1F1C18]/15 bg-white p-6 sm:p-8 md:grid-cols-12"
-              >
-                <div className="md:col-span-4">
-                  <span className="font-mono-tech rounded-full border border-[#8D0004]/45 bg-[#8D0004]/8 px-3 py-1 text-[10px] font-semibold tracking-[0.22em] text-[#8D0004] uppercase">
-                    {item.badge}
-                  </span>
-                  <p className="font-reel mt-3 text-3xl font-extrabold text-[#1F1C18] uppercase sm:text-4xl">
-                    {item.period}
-                  </p>
-                  <p className="mt-1 text-xs text-[#1F1C18]/60">
-                    {item.location}
-                  </p>
-                </div>
-
-                <div className="md:col-span-8">
-                  <h3 className="text-xl font-bold text-[#1F1C18]">
-                    {item.role}
-                  </h3>
-                  <p className="mt-0.5 text-sm font-semibold text-[#8D0004]">
-                    {item.organization}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#1F1C18]/78">
-                    {item.summary}
-                  </p>
-                  <ul className="mt-3.5 space-y-1.5 text-sm text-[#1F1C18]/80">
-                    {item.highlights.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2.5">
-                        <span className="font-mono-tech text-xs text-[#8D0004]">
-                          —
-                        </span>
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-14">
-            <p className="font-mono-tech text-[10px] font-semibold tracking-[0.24em] text-[#8D0004] uppercase">
-              KEY PRODUCTION PLATFORMS
-            </p>
-            <div className="mt-4 divide-y divide-[#1F1C18]/15 border-t border-b border-[#1F1C18]/15">
-              {FEATURED_PROJECTS.map((project) => (
-                <div
-                  key={project.slug}
-                  className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline"
-                >
-                  <div className="sm:col-span-4">
-                    <Link
-                      href={`/projects/${project.slug}`}
-                      className="font-reel text-2xl font-extrabold text-[#1F1C18] uppercase hover:text-[#8D0004]"
-                    >
-                      {project.plate} · {project.title}
-                    </Link>
-                    {project.liveLabel && (
-                      <p className="font-mono-tech text-[11px] font-semibold text-[#8D0004]">
-                        {project.liveLabel}
-                      </p>
-                    )}
-                  </div>
-                  <p className="text-sm text-[#1F1C18]/78 sm:col-span-8">
-                    {project.summary}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="no-print mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#1F1C18]/15 pt-8">
-            <div className="flex flex-wrap items-center gap-6 text-sm font-medium text-[#1F1C18]/80">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-[#8D0004]"
-              >
-                <Mail className="h-4 w-4 text-[#8D0004]" />
-                {PROFILE.email}
-              </a>
-              <a
-                href={PROFILE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#8D0004]"
-              >
-                <Github className="h-4 w-4 text-[#8D0004]" />
-                GitHub
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={PROFILE.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-[#8D0004]"
-              >
-                <Linkedin className="h-4 w-4 text-[#8D0004]" />
-                LinkedIn
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#8D0004] px-7 py-3.5 text-[11px] font-bold tracking-[0.22em] text-[#F6F1EA] uppercase transition-colors hover:bg-[#6E0003]"
+        <div className="mt-10 space-y-4">
+          {JOURNEY_ITEMS.map((item) => (
+            <div
+              key={item.organization}
+              className="grid grid-cols-1 gap-5 rounded-[28px] border border-[#D7E2EA]/18 bg-[#121214] p-6 sm:p-8 md:grid-cols-12"
             >
-              CONTACT ME
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              <div className="md:col-span-4">
+                <span className="inline-block rounded-full border border-[#D7E2EA]/30 px-3 py-1 text-xs font-medium tracking-wider text-[#D7E2EA] uppercase">
+                  {item.badge}
+                </span>
+                <p className="mt-3 text-2xl font-bold text-white uppercase sm:text-3xl">
+                  {item.period}
+                </p>
+                <p className="mt-1 text-xs font-light text-[#D7E2EA]/60">
+                  {item.location}
+                </p>
+              </div>
+
+              <div className="md:col-span-8">
+                <h3 className="text-xl font-bold text-[#D7E2EA]">
+                  {item.role}
+                </h3>
+                <p className="mt-0.5 text-sm font-medium text-[#BBCCD7]">
+                  {item.organization}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed font-light text-[#D7E2EA]/75 sm:text-base">
+                  {item.summary}
+                </p>
+                <ul className="mt-3.5 space-y-1.5 text-sm font-light text-[#D7E2EA]/80">
+                  {item.highlights.map((bullet) => (
+                    <li key={bullet} className="flex items-start gap-2.5">
+                      <span className="text-[#BBCCD7]">—</span>
+                      <span>{bullet}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Skills Matrix */}
+      <section className="mx-auto max-w-[1440px] px-5 py-16 sm:px-8 sm:py-24 md:px-12">
+        <FadeIn y={24}>
+          <p className="text-xs font-medium tracking-[0.22em] text-[#D7E2EA]/55 uppercase">
+            Capabilities
+          </p>
+          <h2 className="hero-heading mt-2 text-5xl leading-none font-black uppercase sm:text-6xl">
+            Technical Stack
+          </h2>
+        </FadeIn>
+
+        <div className="mt-10 divide-y divide-[#D7E2EA]/15 border-t border-b border-[#D7E2EA]/15">
+          {SKILLS_MATRIX.map((group) => (
+            <div
+              key={group.code}
+              className="grid grid-cols-1 gap-5 py-8 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-4">
+                <span className="text-xs tracking-wider text-[#D7E2EA]/55 uppercase">
+                  {group.code}
+                </span>
+                <h3 className="mt-1 text-2xl font-bold text-[#D7E2EA] uppercase">
+                  {group.category}
+                </h3>
+                <p className="mt-2 text-sm font-light text-[#D7E2EA]/65">
+                  {group.summary}
+                </p>
+              </div>
+              <div className="flex flex-wrap content-start gap-2 lg:col-span-8">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-[#D7E2EA]/22 bg-[#121214] px-3.5 py-1.5 text-xs font-light text-[#D7E2EA]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Shipped Platforms Index */}
+        <div className="mt-14">
+          <p className="text-xs font-medium tracking-[0.22em] text-[#D7E2EA]/55 uppercase">
+            Shipped Platforms
+          </p>
+          <div className="mt-4 divide-y divide-[#D7E2EA]/12 border-t border-b border-[#D7E2EA]/12">
+            {ALL_PROJECTS.map((project) => (
+              <div
+                key={project.slug}
+                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline"
+              >
+                <div className="sm:col-span-4">
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="text-xl font-bold text-[#D7E2EA] uppercase transition-colors hover:text-white"
+                  >
+                    {project.plate} · {project.title}
+                  </Link>
+                  {project.liveLabel && (
+                    <p className="text-xs font-light text-[#BBCCD7]">
+                      {project.liveLabel}
+                    </p>
+                  )}
+                </div>
+                <p className="text-sm font-light text-[#D7E2EA]/75 sm:col-span-8">
+                  {project.summary}
+                </p>
+              </div>
+            ))}
           </div>
+        </div>
+
+        <div className="no-print mt-12 flex justify-end">
+          <ContactButton href="/contact" label="Contact Me" />
         </div>
       </section>
     </div>

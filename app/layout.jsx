@@ -1,56 +1,18 @@
-import {
-  Barlow_Condensed,
-  Bodoni_Moda,
-  DM_Sans,
-  Great_Vibes,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Kanit } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import {
-  MotionRoot,
-  ScrollProgressRule,
-} from "@/components/MotionPrimitives";
+import { MotionRoot } from "@/components/MotionPrimitives";
 
-const bodoniModa = Bodoni_Moda({
+const kanit = Kanit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  style: ["normal", "italic"],
-  variable: "--font-bodoni-moda",
-  display: "swap",
-});
-
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-barlow-condensed",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-dm-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
-
-const greatVibes = Great_Vibes({
-  subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-great-vibes",
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  variable: "--font-kanit",
   display: "swap",
 });
 
 export const viewport = {
-  themeColor: "#0A0505",
+  themeColor: "#0C0C0C",
   width: "device-width",
   initialScale: 1,
 };
@@ -58,20 +20,21 @@ export const viewport = {
 export const metadata = {
   metadataBase: new URL("https://dilshadalam.com"),
   title: {
-    default: "Md Dilshad Alam — Independent Full-Stack Developer (MERN & Next.js)",
+    default: "Dilshad Alam — Full-Stack Developer",
     template: "%s | Dilshad Alam",
   },
   description:
-    "High-contrast dark luxury portfolio of Md Dilshad Alam, an Independent Full-Stack Developer based in Patna, Bihar, India working worldwide. Building fast, scalable MERN & Next.js web platforms.",
+    "Portfolio of Md Dilshad Alam, a Full-Stack Developer (MERN & Next.js) based in Patna, Bihar, India. Crafting fast, scalable web platforms, e-commerce systems, CRMs, and custom deployments.",
   keywords: [
     "Md Dilshad Alam",
     "Dilshad Alam",
-    "Independent Full-Stack Developer",
+    "Full-Stack Developer",
     "MERN Stack Developer",
     "Next.js Developer",
     "JavaScript Developer",
     "Creators Kit",
-    "Zinmatt Support CRM",
+    "Zinmatt Courses",
+    "LensLoom",
     "Zinmatt Foundation",
     "Patna Developer",
   ],
@@ -85,16 +48,16 @@ export const metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://dilshadalam.com",
-    siteName: "DILSHAD ALAM — Portfolio",
-    title: "Md Dilshad Alam — Independent Full-Stack Developer",
+    siteName: "Dilshad Alam — Full-Stack Developer",
+    title: "Dilshad Alam — Full-Stack Developer",
     description:
-      "Clean architecture, bold interfaces, and production MERN & Next.js apps that actually convert.",
+      "A full-stack developer driven by crafting fast and scalable MERN & Next.js web platforms.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Md Dilshad Alam — Independent Full-Stack Developer",
+    title: "Dilshad Alam — Full-Stack Developer",
     description:
-      "I help founders and businesses turn ideas into fast, scalable MERN & Next.js web platforms.",
+      "A full-stack developer driven by crafting fast and scalable MERN & Next.js web platforms.",
   },
   robots: {
     index: true,
@@ -110,19 +73,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="en"
-      className={`${bodoniModa.variable} ${barlowCondensed.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${greatVibes.variable}`}
-    >
-      <body className="min-h-screen bg-[#F6F1EA] text-[#1F1C18] antialiased selection:bg-[#8D0004] selection:text-[#F6F1EA]">
-        <div
-          aria-hidden="true"
-          className="film-grain-overlay pointer-events-none fixed inset-0 z-[65] opacity-[0.04]"
-        />
+    <html lang="en" className={kanit.variable}>
+      <body className="min-h-screen overflow-x-clip bg-[#0C0C0C] font-sans text-[#D7E2EA] antialiased selection:bg-[#7621B0] selection:text-white">
         <MotionRoot>
-          <ScrollProgressRule />
           <Navbar />
-          <main className="relative z-10">{children}</main>
+          <main className="relative min-h-screen overflow-x-clip bg-[#0C0C0C]">
+            {children}
+          </main>
           <Footer />
         </MotionRoot>
       </body>

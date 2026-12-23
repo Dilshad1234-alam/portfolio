@@ -31,6 +31,7 @@ export const ALL_PROJECTS = [
     plate: "01",
     featured: true,
     title: "Creators Kit",
+    cardCategory: "Client",
     shortTagline:
       "Creator-gear e-commerce with bundles, live-sale marquee & zero hardcoded data.",
     category: "E-Commerce & Admin Platform",
@@ -136,6 +137,7 @@ export const ALL_PROJECTS = [
     plate: "02",
     featured: true,
     title: "Zinmatt Courses",
+    cardCategory: "Client",
     shortTagline:
       "MERN course platform with Brevo OTP, Razorpay checkout, bundle coupons & revenue dashboard.",
     category: "MERN EdTech Platform",
@@ -239,6 +241,7 @@ export const ALL_PROJECTS = [
     plate: "03",
     featured: true,
     title: "LensLoom",
+    cardCategory: "Client",
     shortTagline:
       "Wedding studio photography storefront with Next.js + MongoDB galleries & inline YouTube player.",
     category: "Wedding Photography Storefront",
@@ -332,6 +335,7 @@ export const ALL_PROJECTS = [
     plate: "04",
     featured: true,
     title: "Zinmatt Foundation",
+    cardCategory: "Client",
     shortTagline:
       "Non-profit CMS with Razorpay donations, non-blocking Brevo receipts & monthly CSV export.",
     category: "Non-Profit & Donation Platform",
@@ -428,12 +432,15 @@ export const ALL_PROJECTS = [
     plate: "05",
     featured: true,
     title: "Hotel Booking",
+    cardCategory: "Full-Stack",
     shortTagline:
       "MERN room booking platform with JWT auth, Cloudinary media uploads & booking management.",
     category: "MERN Hospitality Platform",
     filterGroups: ["Hospitality & Studio", "EdTech & CRM"],
     year: "2025",
     role: "Full-Stack Developer",
+    liveUrl: "https://hotel-booking-liart-one.vercel.app/",
+    liveLabel: "hotel-booking-liart-one.vercel.app",
     stack: [
       "React",
       "Node.js",
@@ -523,100 +530,104 @@ export const ALL_PROJECTS = [
     ],
   },
   {
-    slug: "cafe-the-cartel",
+    slug: "the-tasty-zone",
     plate: "06",
     featured: true,
-    title: "Cafe The Cartel",
+    title: "The Tasty Zone",
+    cardCategory: "Client",
     shortTagline:
-      "Patna specialty cafe website demo (Vidyapati Marg, Lodipur) with menu showcase & table/order flow.",
-    category: "Hospitality & Cafe Showcase",
+      "Fresh Taste. Happy Moments. Burgers, pizzas, momos, fries & shakes with 30-min delivery in Gondia.",
+    category: "Food & Cafe Ordering Platform",
     filterGroups: ["Hospitality & Studio", "Commerce"],
     year: "2026",
-    role: "Frontend & Full-Stack Developer",
+    role: "Full-Stack Developer",
+    liveUrl: "https://cafe-ten-phi.vercel.app/",
+    liveLabel: "cafe-ten-phi.vercel.app",
     stack: [
       "Next.js",
       "React",
       "Tailwind CSS",
-      "Framer Motion",
-      "Interactive Menu",
-      "Table & Order Flow",
+      "Cart & Offers",
+      "User Auth",
+      "Takeaway & Delivery",
     ],
     summary:
-      "Bespoke website demo crafted for Cafe The Cartel on Vidyapati Marg, Lodipur, Patna — combining an atmospheric dark-roast visual identity, categorized menu showcase, and interactive table booking / order flow.",
+      "Fast-casual food & cafe ordering website for The Tasty Zone in Gondia — featuring burgers, pizzas, momos, fries, shakes, offers, shopping cart, user login/signup, and 30-minute takeaway & delivery ordering.",
     overview:
-      "Cafe The Cartel brings Patna's specialty cafe culture online with a moody, editorial dining experience tailored for its Vidyapati Marg, Lodipur location. Visitors explore signature brews, artisanal plates, cafe ambiance, and reserve a table or assemble an order effortlessly from their phone.",
+      "The Tasty Zone brings Gondia's favorite comfort food online with a bright, appetizing storefront built around speed and conversion. Customers explore burgers, pizzas, momos, fries, shakes, and live offers, add items to the cart, sign in or sign up, and place takeaway or 30-minute delivery orders from 12:00 PM to 12:00 AM.",
     challenge:
-      "Local upscale cafes often rely solely on static PDF menus or aggregator listings, losing brand personality, direct table reservations, and high-margin signature dish storytelling.",
+      "Local quick-service cafes often lose repeat orders to third-party aggregator commissions or clunky static menus that make browsing combos, offers, and ordering slow on mobile.",
     solution:
-      "Designed and built an interactive Next.js + Tailwind + Framer Motion cafe web experience highlighting Cafe The Cartel's menu categories, chef specials, Lodipur location details, and a streamlined table/order inquiry flow.",
+      "Designed and engineered a crisp Next.js + React + Tailwind CSS ordering platform for The Tasty Zone featuring categorized menu discovery, dedicated Offers section, interactive cart & account auth (Log In / Sign Up), 2k+ happy customer social proof, and direct Order Now & Explore Menu funnels deployed on Vercel.",
     highlights: [
-      "Tailored brand showcase built specifically for Cafe The Cartel — Vidyapati Marg, Lodipur, Patna.",
-      "Categorized interactive menu highlighting specialty coffee, cold brews, artisanal bites, and desserts.",
-      "Frictionless table reservation and direct order flow tuned for mobile guests.",
-      "Atmospheric typography and warm lighting palette reflecting an upscale specialty coffee bar.",
+      "Complete storefront for The Tasty Zone (Gondia) covering burgers, pizzas, momos, fries, shakes, and combos.",
+      "Dedicated Menu, Offers, About, and Contact sections paired with quick Order Now and Explore Menu CTAs.",
+      "Interactive shopping cart plus Log In and Sign Up account flows for repeat takeaway & delivery customers.",
+      "Clear operational cues highlighting 30-minute delivery, 12:00 PM – 12:00 AM hours, and 2k+ happy customers.",
+      "Deployed live on Vercel at cafe-ten-phi.vercel.app with responsive mobile-first performance.",
     ],
     outcomes: [
-      "Transformed a static local cafe presence into an editorial-grade digital storefront and booking funnel.",
-      "Optimized menu browsing speed so walk-in and Instagram guests can scan specials in seconds.",
+      "Gave The Tasty Zone a direct digital ordering presence in Gondia without relying solely on aggregators.",
+      "Streamlined menu browsing, offers discovery, and cart checkout for hungry mobile visitors.",
     ],
     architecture: [
       {
         code: "MENU-01",
-        title: "Structured Menu & Specials Engine",
+        title: "Categorized Menu & Offers Engine",
         detail:
-          "Categorized menu data powers instant filtering across espresso bar, signature coolers, wood-fired bites, and desserts.",
+          "Structured menu catalog showcases burgers, pizzas, momos, fries, shakes, and promotional offers with instant browsing.",
       },
       {
-        code: "FLOW-02",
-        title: "Table Reservation & Order Flow",
+        code: "ORDER-02",
+        title: "Cart, Auth & 30-Min Delivery Flow",
         detail:
-          "Mobile-first form state lets guests select party size, dining slot, or quick pickup items in a few taps.",
+          "Integrated cart state with Log In / Sign Up user flows tailored for Gondia takeaway and 30-minute local delivery.",
       },
       {
-        code: "LOC-03",
-        title: "Local Discovery & Brand Polish",
+        code: "DEPLOY-03",
+        title: "Vercel Production Storefront",
         detail:
-          "Built around Vidyapati Marg, Lodipur, Patna search intent with smooth Framer Motion reveals.",
+          "Fast-loading responsive UI deployed on Vercel (cafe-ten-phi.vercel.app) with crisp visual hierarchy and clear store hours.",
       },
     ],
     deployment: {
-      hosting: "Next.js Web Demo",
-      dns: "Vidyapati Marg, Lodipur, Patna Showcase",
-      integrations: "Interactive Menu · Table Reservation · Order Flow",
+      hosting: "Vercel Production Deployment",
+      dns: "cafe-ten-phi.vercel.app",
+      integrations: "Interactive Menu · Cart · Offers · Log In / Sign Up",
     },
     metrics: [
-      { label: "Location", value: "Lodipur, Patna" },
-      { label: "Street", value: "Vidyapati Marg" },
-      { label: "Core UX", value: "Menu + Table Flow" },
-      { label: "Style", value: "Specialty Cafe Demo" },
+      { label: "Location", value: "Gondia, India" },
+      { label: "Delivery", value: "30 Mins · Takeaway" },
+      { label: "Hours", value: "12 PM – 12 AM" },
+      { label: "Customers", value: "2k+ Happy Orders" },
     ],
     plateSpec: {
-      eyebrow: "PATNA SPECIALTY CAFE DEMO",
+      eyebrow: "FOOD & CAFE ORDERING",
       lines: [
-        "LOCATION -> Vidyapati Marg, Lodipur, Patna",
-        "MENU     -> Categorized coffee, bites & chef specials",
-        "BOOKING  -> Mobile-first table & quick order flow",
+        "BRAND    -> The Tasty Zone · Fresh Taste. Happy Moments.",
+        "MENU     -> Burgers, pizzas, momos, fries, shakes & offers",
+        "DELIVERY -> Gondia takeaway & 30-min delivery (12 PM–12 AM)",
       ],
-      status: "CAFE DEMO · PATNA, BIHAR",
+      status: "LIVE · CAFE-TEN-PHI.VERCEL.APP",
     },
     gallery: [
       {
         src: "/projects/cafe-the-cartel-1.jpg",
-        alt: "Cafe The Cartel moody espresso bar interior",
-        eyebrow: "LODIPUR · PATNA",
-        caption: "Vidyapati Marg Cafe Ambiance",
+        alt: "The Tasty Zone cafe ordering ambiance",
+        eyebrow: "THE TASTY ZONE · GONDIA",
+        caption: "Fresh Taste. Happy Moments.",
       },
       {
         src: "/projects/cafe-the-cartel-2.jpg",
-        alt: "Cafe The Cartel specialty latte art and croissant",
-        eyebrow: "MENU SHOWCASE",
-        caption: "Specialty Coffee & Artisan Bakes",
+        alt: "The Tasty Zone menu and shakes showcase",
+        eyebrow: "MENU & OFFERS",
+        caption: "Burgers, Pizzas, Momos & Shakes",
       },
       {
         src: "/projects/cafe-the-cartel-3.jpg",
-        alt: "Cafe The Cartel gourmet plates and cold brew spread",
-        eyebrow: "TABLE & ORDER",
-        caption: "Streamlined Table & Order Flow",
+        alt: "The Tasty Zone takeaway and 30-minute delivery spread",
+        eyebrow: "ORDER NOW",
+        caption: "Takeaway & 30-Min Delivery",
       },
     ],
   },
@@ -829,45 +840,39 @@ export const BRAND_MARQUEE_ITEMS = [
   "CREATORS KIT",
   "ZINMATT",
   "LENSLOOM",
-  "CAFE THE CARTEL",
+  "THE TASTY ZONE",
 ];
 
 export const SERVICES_LIST = [
   {
     number: "01",
-    title: "Full-Stack Web & Next.js",
+    title: "Full-Stack Web Apps",
     summary:
-      "High-converting storefronts, editorial brand platforms, and full-stack MERN / Next.js applications engineered for speed, responsive clarity, and smooth Framer Motion choreography.",
-    deliverables: [
-      "Next.js App Router",
-      "React & Tailwind UI",
-      "Framer Motion",
-      "Hospitality & Cafe Sites",
-    ],
+      "Production MERN & Next.js web applications built with clean component architecture, SEO readiness, and responsive UI.",
   },
   {
     number: "02",
-    title: "CRM, Auth & Payment Systems",
+    title: "E-Commerce & Payments",
     summary:
-      "Role-isolated Team & HOD/Admin portals, Google OAuth 2.0 + Brevo 6-digit OTP onboarding, server-verified Razorpay checkout, bundle coupons, and idempotent payment webhooks.",
-    deliverables: [
-      "Role-Based Access (RBAC)",
-      "Razorpay Checkout",
-      "Brevo OTP & Receipts",
-      "Google OAuth 2.0 & JWT",
-    ],
+      "End-to-end storefronts with dynamic bundles, live-sale marquees, Razorpay checkout, HMAC verification, and coupon engines.",
   },
   {
     number: "03",
-    title: "Custom CMS, DNS & Deployments",
+    title: "CRM & Admin Dashboards",
     summary:
-      "Database-driven Admin CMS dashboards with zero hardcoded catalog copy, Cloudinary media pipelines, indexed MongoDB Atlas queries, monthly CSV reporting, and Vercel/Hostinger/Cloudflare/GoDaddy rollouts.",
-    deliverables: [
-      "CRUD Admin CMS",
-      "Indexed MongoDB Atlas",
-      "Cloudinary & CSV Exports",
-      "Vercel · Hostinger · DNS",
-    ],
+      "Role-isolated Team Member & HOD/Admin portals, custom CRUD CMS modules, repeat-student tracking, and monthly CSV exports.",
+  },
+  {
+    number: "04",
+    title: "Auth & Email Automation",
+    summary:
+      "Secure Google OAuth 2.0, JWT RBAC, and automated 6-digit Brevo OTP verification plus non-blocking transactional email receipts.",
+  },
+  {
+    number: "05",
+    title: "Deployment & DNS",
+    summary:
+      "Full-lifecycle production rollouts across Vercel, Hostinger, Cloudflare DNS, GoDaddy DNS, and MongoDB Atlas.",
   },
 ];
 

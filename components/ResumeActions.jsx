@@ -73,26 +73,26 @@ export default function ResumeActions() {
       <button
         type="button"
         onClick={handlePrint}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#8D0004] bg-[#8D0004] px-5 py-3 text-[11px] font-semibold tracking-[0.2em] text-[#F6F1EA] uppercase transition-colors hover:bg-[#B00006]"
+        className="contact-cta-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-transform duration-300 hover:scale-[1.03]"
       >
-        <Printer className="h-3.5 w-3.5" />
-        Print / Save PDF
+        <Printer className="h-4 w-4" />
+        <span>Print / Save PDF</span>
       </button>
 
       <button
         type="button"
         onClick={handleDownloadText}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#E6D8C5]/25 bg-[#0A0505]/70 px-5 py-3 text-[11px] font-medium tracking-[0.2em] text-[#E6D8C5] uppercase transition-colors hover:border-[#8D0004]"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#D7E2EA] px-6 py-3 text-xs font-semibold tracking-wider text-[#D7E2EA] uppercase transition-colors hover:bg-[#D7E2EA]/10"
       >
         {downloaded ? (
           <>
-            <Check className="h-3.5 w-3.5 text-emerald-400" />
-            Downloaded
+            <Check className="h-4 w-4 text-emerald-400" />
+            <span>Downloaded</span>
           </>
         ) : (
           <>
-            <Download className="h-3.5 w-3.5 text-[#8D0004]" />
-            Download Resume (.txt)
+            <Download className="h-4 w-4" />
+            <span>Download Resume (.txt)</span>
           </>
         )}
       </button>

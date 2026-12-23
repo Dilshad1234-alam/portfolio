@@ -10,7 +10,7 @@ import { EDITORIAL_EASE } from "@/components/MotionPrimitives";
 
 function ArchiveCard({ project }) {
   const [imgError, setImgError] = useState(false);
-  const thumbSrc = `/projects/${project.slug}-1.jpg`;
+  const thumbSrc = project.gallery?.[0]?.src || null;
 
   return (
     <motion.article
@@ -18,38 +18,41 @@ function ArchiveCard({ project }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -10 }}
-      whileHover={{ y: -3 }}
+      whileHover={{ y: -4 }}
       transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
-      className="group flex h-full flex-col justify-between rounded-2xl border border-[#1F1C18]/15 bg-[#EFE7DC] p-5 shadow-[0_12px_30px_-22px_rgba(31,28,24,0.22)] transition-colors duration-300 hover:border-[#8D0004]/70 hover:bg-white"
+      className="group flex h-full flex-col justify-between rounded-[28px] border border-[#D7E2EA]/20 bg-[#121214] p-5 transition-colors duration-300 hover:border-[#D7E2EA]/60"
     >
       <div>
-        {/* Top 16:9 Thumbnail Strip with #120708 Gradient Fallback */}
         <Link
           href={`/projects/${project.slug}`}
-          className="relative block aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#1F1C18]/12 bg-gradient-to-br from-[#120708] via-[#240A0C] to-[#0A0505]"
+          className="relative block aspect-[16/9] w-full overflow-hidden rounded-2xl bg-gradient-to-br from-[#18181C] via-[#121216] to-[#0C0C0C]"
         >
-          {!imgError && (
+          {thumbSrc && !imgError ? (
             <Image
               src={thumbSrc}
               alt={`${project.title} preview`}
               fill
               onError={() => setImgError(true)}
               sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
             />
+          ) : (
+            <div className="flex h-full w-full flex-col justify-end p-4">
+              <p className="text-[10px] font-medium tracking-[0.22em] text-[#D7E2EA]/45 uppercase">
+                {project.plateSpec?.eyebrow || project.category}
+              </p>
+              <p className="mt-1 truncate text-sm font-semibold text-[#D7E2EA]/85">
+                {project.plateSpec?.status || project.title}
+              </p>
+            </div>
           )}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#120708]/75 via-[#120708]/15 to-transparent"
-          />
-          <span className="font-mono-tech absolute top-2.5 left-2.5 rounded-full border border-white/15 bg-[#120708]/80 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.2em] text-[#E6D8C5] backdrop-blur-xs">
-            {project.plate} · {project.year}
+          <span className="absolute top-3 left-3 rounded-full border border-[#D7E2EA]/25 bg-[#0C0C0C]/80 px-3 py-0.5 text-xs font-medium tracking-wider text-[#D7E2EA] backdrop-blur-xs">
+            {project.plate} · {project.cardCategory || "Client"}
           </span>
         </Link>
 
-        {/* Meta & External Live Link */}
         <div className="mt-4 flex items-center justify-between gap-2">
-          <span className="font-mono-tech truncate text-[10px] font-semibold tracking-[0.2em] text-[#8D0004] uppercase">
+          <span className="truncate text-xs font-medium tracking-wider text-[#D7E2EA]/55 uppercase">
             {project.category}
           </span>
           {project.liveUrl && (
@@ -57,29 +60,27 @@ function ArchiveCard({ project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-tech inline-flex shrink-0 items-center gap-1 text-[10px] font-medium text-[#1F1C18]/70 transition-colors hover:text-[#8D0004]"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[#D7E2EA]/75 transition-colors hover:text-white"
             >
               <span className="max-w-[130px] truncate">{project.liveLabel}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#8D0004]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
             </a>
           )}
         </div>
 
-        {/* Title & Clamped Summary */}
-        <h3 className="font-reel mt-2 text-3xl leading-[0.94] font-extrabold tracking-tight text-[#1F1C18] uppercase transition-colors group-hover:text-[#8D0004]">
+        <h3 className="mt-2 text-2xl leading-tight font-bold tracking-tight text-[#D7E2EA] uppercase transition-colors group-hover:text-white">
           <Link href={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
 
-        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[#1F1C18]/78">
+        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed font-light text-[#D7E2EA]/75">
           {project.summary}
         </p>
 
-        {/* Tech Pills */}
         <div className="mt-4 flex flex-wrap gap-2">
           {project.stack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="font-mono-tech rounded-full border border-[#1F1C18]/14 bg-[#F6F1EA] px-2.5 py-0.5 text-[10px] font-medium text-[#1F1C18]/85"
+              className="rounded-full border border-[#D7E2EA]/18 bg-[#0C0C0C] px-2.5 py-0.5 text-xs font-light text-[#D7E2EA]/85"
             >
               {tech}
             </span>
@@ -87,13 +88,12 @@ function ArchiveCard({ project }) {
         </div>
       </div>
 
-      {/* Footer CTA */}
-      <div className="mt-5 flex items-center justify-between border-t border-[#1F1C18]/12 pt-4">
+      <div className="mt-5 flex items-center justify-between border-t border-[#D7E2EA]/12 pt-4">
         <Link
           href={`/projects/${project.slug}`}
-          className="font-mono-tech inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.2em] text-[#8D0004] uppercase transition-all group-hover:gap-2.5"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#D7E2EA] uppercase transition-all group-hover:gap-2.5"
         >
-          <span>CASE STUDY</span>
+          <span>Case Study</span>
           <ArrowRight className="h-3.5 w-3.5 shrink-0" />
         </Link>
 
@@ -103,7 +103,7 @@ function ArchiveCard({ project }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Open ${project.title} live website`}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#1F1C18]/18 bg-[#F6F1EA] text-[#1F1C18] transition-colors hover:border-[#8D0004] hover:bg-[#8D0004] hover:text-[#F6F1EA]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#D7E2EA]/25 text-[#D7E2EA] transition-colors hover:border-[#D7E2EA] hover:bg-[#D7E2EA]/15"
           >
             <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
@@ -154,8 +154,7 @@ export default function ProjectsArchive({
 
   return (
     <div className="space-y-8">
-      {/* Category Filter Tabs + Optional Search */}
-      <div className="flex flex-col justify-between gap-4 border-t border-b border-[#1F1C18]/15 py-5 lg:flex-row lg:items-center">
+      <div className="flex flex-col justify-between gap-4 border-t border-b border-[#D7E2EA]/15 py-5 lg:flex-row lg:items-center">
         <div
           role="tablist"
           aria-label="Filter projects by category"
@@ -170,23 +169,23 @@ export default function ProjectsArchive({
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveFilter(category)}
-                className={`relative inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-[11px] font-semibold tracking-[0.18em] uppercase transition-colors ${
+                className={`relative inline-flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-xs font-medium tracking-wider uppercase transition-colors ${
                   isActive
-                    ? "border-[#8D0004] text-[#F6F1EA]"
-                    : "border-[#1F1C18]/18 bg-white text-[#1F1C18]/80 hover:border-[#8D0004] hover:text-[#8D0004]"
+                    ? "border-[#D7E2EA] text-[#0C0C0C]"
+                    : "border-[#D7E2EA]/25 bg-transparent text-[#D7E2EA]/80 hover:border-[#D7E2EA] hover:text-white"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId={`${layoutIdPrefix}-pill`}
                     transition={{ type: "spring", stiffness: 370, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-[#8D0004]"
+                    className="absolute inset-0 rounded-full bg-[#D7E2EA]"
                   />
                 )}
                 <span className="relative z-10">{category}</span>
                 <span
-                  className={`font-mono-tech relative z-10 text-[10px] ${
-                    isActive ? "text-[#F6F1EA]/85" : "text-[#1F1C18]/45"
+                  className={`relative z-10 text-xs ${
+                    isActive ? "text-[#0C0C0C]/70" : "text-[#D7E2EA]/50"
                   }`}
                 >
                   0{countForFilter(category)}
@@ -200,7 +199,7 @@ export default function ProjectsArchive({
           <div className="relative w-full lg:max-w-xs">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#1F1C18]/45"
+              className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#D7E2EA]/45"
             />
             <input
               type="search"
@@ -208,14 +207,14 @@ export default function ProjectsArchive({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search stack, Razorpay, Cafe..."
               aria-label="Search projects"
-              className="w-full rounded-full border border-[#1F1C18]/18 bg-white py-2.5 pr-9 pl-10 text-sm text-[#1F1C18] placeholder:text-[#1F1C18]/40 focus:border-[#8D0004] focus:outline-none"
+              className="w-full rounded-full border border-[#D7E2EA]/25 bg-[#121214] py-2.5 pr-9 pl-10 text-sm text-[#D7E2EA] placeholder:text-[#D7E2EA]/40 focus:border-[#D7E2EA] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Clear search"
-                className="absolute top-1/2 right-3.5 -translate-y-1/2 text-[#1F1C18]/50 hover:text-[#8D0004]"
+                className="absolute top-1/2 right-3.5 -translate-y-1/2 text-[#D7E2EA]/55 hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -224,7 +223,6 @@ export default function ProjectsArchive({
         )}
       </div>
 
-      {/* 3-Column Editorial Archive Grid */}
       <AnimatePresence mode="popLayout">
         {filteredProjects.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -237,12 +235,12 @@ export default function ProjectsArchive({
             key="empty"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="rounded-3xl border border-[#1F1C18]/15 bg-[#EFE7DC] p-12 text-center"
+            className="rounded-3xl border border-[#D7E2EA]/20 bg-[#121214] p-12 text-center"
           >
-            <p className="font-reel text-4xl font-extrabold text-[#1F1C18] uppercase">
-              NO MATCHING PROJECTS
+            <p className="text-3xl font-bold text-[#D7E2EA] uppercase">
+              No matching projects
             </p>
-            <p className="mt-2 text-sm text-[#1F1C18]/70">
+            <p className="mt-2 text-sm font-light text-[#D7E2EA]/70">
               Try another keyword or clear your active filter.
             </p>
             <button
@@ -251,7 +249,7 @@ export default function ProjectsArchive({
                 setActiveFilter("All");
                 setQuery("");
               }}
-              className="mt-5 cursor-pointer rounded-full bg-[#8D0004] px-6 py-2.5 text-[11px] font-semibold tracking-[0.2em] text-[#F6F1EA] uppercase"
+              className="mt-5 cursor-pointer rounded-full border-2 border-[#D7E2EA] px-6 py-2 text-xs font-semibold tracking-wider text-[#D7E2EA] uppercase hover:bg-[#D7E2EA]/10"
             >
               Show All 06 Projects
             </button>

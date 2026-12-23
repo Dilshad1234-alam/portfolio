@@ -1,6 +1,6 @@
 import React from "react";
 import ContactBriefForm from "@/components/ContactBriefForm";
-import { EditorialMaskText, FadeUp } from "@/components/MotionPrimitives";
+import FadeIn from "@/components/FadeIn";
 
 export const metadata = {
   title: "Contact & Project Inquiry",
@@ -13,41 +13,24 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-[#F6F1EA] text-[#1F1C18]">
-      {/* Dark Espresso-Obsidian Top Banner (#120708) */}
-      <section className="relative overflow-hidden border-b border-[#E6D8C5]/12 bg-[#120708] pt-28 pb-16 text-[#E6D8C5] sm:pt-36 sm:pb-20">
-        <div
-          aria-hidden="true"
-          className="glow-crimson-edge pointer-events-none absolute inset-0 opacity-80"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <FadeUp immediate>
-            <p className="font-mono-tech text-[11px] tracking-[0.26em] text-[#8D0004] uppercase">
-              INQUIRY · LET&apos;S GET IN TOUCH
-            </p>
-          </FadeUp>
-
-          <div className="mt-3 max-w-4xl">
-            <h1 className="font-reel text-6xl leading-[0.86] font-extrabold tracking-tight text-[#E6D8C5] uppercase sm:text-8xl lg:text-[104px]">
-              <EditorialMaskText immediate delay={0.05}>
-                LET&apos;S GET IN TOUCH
-              </EditorialMaskText>
-            </h1>
-
-            <FadeUp immediate delay={0.18}>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#A89F94] sm:text-lg">
-                Have a product launch, e-commerce build, internal CRM, or
-                engineering role in mind? Compile a quick brief below or copy my
-                direct email.
-              </p>
-            </FadeUp>
-          </div>
-        </div>
+    <div className="w-full bg-[#0C0C0C] text-[#D7E2EA]">
+      <section className="mx-auto max-w-[1440px] px-5 pt-16 pb-10 sm:px-8 sm:pt-20 md:px-12">
+        <FadeIn immediate delay={0} y={24}>
+          <p className="text-xs font-medium tracking-[0.22em] text-[#D7E2EA]/55 uppercase">
+            Inquiry · Let&apos;s Connect
+          </p>
+          <h1 className="hero-heading mt-2 text-[clamp(3rem,11vw,140px)] leading-none font-black tracking-tight uppercase">
+            Contact Me
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed font-light text-[#D7E2EA]/75 sm:text-lg">
+            Have a product launch, e-commerce storefront, internal CRM, or
+            full-stack role in mind? Compile a quick brief below or copy my
+            direct email.
+          </p>
+        </FadeIn>
       </section>
 
-      {/* Warm Cream Contact Form Body (#F6F1EA) */}
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-20 lg:px-10">
+      <section className="mx-auto max-w-[1440px] px-5 pb-24 sm:px-8 md:px-12">
         <ContactBriefForm />
       </section>
     </div>
