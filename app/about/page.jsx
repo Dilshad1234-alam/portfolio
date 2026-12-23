@@ -42,35 +42,51 @@ export default function AboutPage() {
                 <p>
                   I&apos;m{" "}
                   <strong className="font-semibold text-white">
-                    {PROFILE.fullName}
+                    Md Dilshad Alam
                   </strong>{" "}
-                  — a{" "}
+                  — a full-stack engineer (
                   <strong className="font-semibold text-white">
-                    {PROFILE.role}
-                  </strong>{" "}
-                  based in {PROFILE.location}. I build fast, scalable MERN &amp;
-                  Next.js platforms for Zinmatt and independent founders.
+                    MERN &amp; Next.js
+                  </strong>
+                  ) from{" "}
+                  <strong className="font-semibold text-white">
+                    Patna, Bihar
+                  </strong>
+                  , focused on turning ambitious ideas into fast,
+                  conversion-ready products.
                 </p>
                 <p>
-                  I graduated with a{" "}
+                  A B.Tech CSE graduate from{" "}
                   <strong className="font-semibold text-white">
-                    {PROFILE.education.degree}
+                    MACET Patna
                   </strong>{" "}
-                  from{" "}
+                  (
                   <strong className="font-semibold text-white">
-                    {PROFILE.education.institution}
-                  </strong>{" "}
-                  ({PROFILE.education.period}, CGPA{" "}
-                  <strong className="font-semibold text-white">
-                    {PROFILE.education.cgpa}
+                    7.9/10 CGPA
                   </strong>
-                  ) and served as a{" "}
+                  ) and former Full-Stack Developer Intern at{" "}
                   <strong className="font-semibold text-white">
-                    Full-Stack Developer Intern at Zystra Technologies
+                    Zystra Technologies
                   </strong>{" "}
-                  (April 2026 – July 2026). Today I own production builds end to
-                  end — from MongoDB Atlas schemas and Razorpay checkouts to
-                  custom domain DNS.
+                  (Apr–Jul 2026), I build and maintain production platforms for{" "}
+                  <strong className="font-semibold text-white">Zinmatt</strong>{" "}
+                  and independent founders — including{" "}
+                  <strong className="font-semibold text-white">
+                    Creators Kit
+                  </strong>
+                  ,{" "}
+                  <strong className="font-semibold text-white">
+                    Zinmatt Courses
+                  </strong>
+                  ,{" "}
+                  <strong className="font-semibold text-white">
+                    Zinmatt Foundation
+                  </strong>
+                  , and{" "}
+                  <strong className="font-semibold text-white">LensLoom</strong>
+                  . From MongoDB Atlas schemas, Google OAuth, and Brevo OTP
+                  flows to Razorpay checkouts, custom CMS panels, and
+                  Vercel/Hostinger/DNS rollouts, I own the stack end to end.
                 </p>
               </div>
 

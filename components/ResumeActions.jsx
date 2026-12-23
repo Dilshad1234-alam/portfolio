@@ -73,25 +73,25 @@ export default function ResumeActions() {
       <button
         type="button"
         onClick={handlePrint}
-        className="contact-cta-btn inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-transform duration-300 hover:scale-[1.03]"
+        className="contact-cta-btn inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-transform duration-300 hover:scale-[1.03]"
       >
-        <Printer className="h-4 w-4" />
+        <Printer className="h-4 w-4 shrink-0" />
         <span>Print / Save PDF</span>
       </button>
 
       <button
         type="button"
         onClick={handleDownloadText}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-[#D7E2EA] px-6 py-3 text-xs font-semibold tracking-wider text-[#D7E2EA] uppercase transition-colors hover:bg-[#D7E2EA]/10"
+        className="inline-flex shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full border-2 border-[#D7E2EA] px-4 py-2.5 text-xs font-semibold tracking-wider text-[#D7E2EA] uppercase transition-colors hover:bg-[#D7E2EA]/10"
       >
         {downloaded ? (
           <>
-            <Check className="h-4 w-4 text-emerald-400" />
+            <Check className="h-4 w-4 shrink-0 text-emerald-400" />
             <span>Downloaded</span>
           </>
         ) : (
           <>
-            <Download className="h-4 w-4" />
+            <Download className="h-4 w-4 shrink-0" />
             <span>Download Resume (.txt)</span>
           </>
         )}
